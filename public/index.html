@@ -48,18 +48,39 @@
     </section>
   </main>
   <script type="module">
-    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-    const supabase = createClient('https://ehommiqldffpuhjmoinr.supabase.co',
-      'sb_publishable_dsdidd5iSaBSwHUl8b0ciA_SieLornQ');
     const $ = (id) => document.getElementById(id);
     const say = (text) => { $('msg').textContent = text; };
-    let session = null;
+    const store = window.sessionStorage;
+    let session = JSON.parse(store.getItem('session') || 'null');
 
-    async function api(path, options = {}) {
+    function save(next) {
+      session = next;
+      if (next) store.setItem('session', JSON.stringify(next)); else store.removeItem('session');
+    }
+
+    async function post(path, body) {
+      const response = await fetch(path, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      });
+      let data = null;
+      try { data = await response.json(); } catch { /* empty body */ }
+      return { ok: response.ok, status: response.status, data };
+    }
+
+    async function refresh() {
+      if (!session || !session.refresh_token) return false;
+      const result = await post('/api/auth/refresh', { refresh_token: session.refresh_token });
+      if (!result.ok || !result.data || !result.data.access_token) { save(null); return false; }
+      save({ ...result.data, email: result.data.email || session.email });
+      return true;
+    }
+
+    async function api(path, options = {}, retry = true) {
       const response = await fetch(path, {
         ...options,
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + session.access_token },
       });
+      if (response.status === 401 && retry && await refresh()) return api(path, options, false);
       let data = null;
       try { data = await response.json(); } catch { /* empty body */ }
       if (!response.ok) throw new Error((data && data.error) || 'HTTP ' + response.status);
@@ -70,7 +91,7 @@
       $('guest').hidden = !!session;
       $('member').hidden = !session;
       if (!session) { $('notes').replaceChildren(); return; }
-      $('who').textContent = session.user.email;
+      $('who').textContent = session.email || '';
       try {
         const notes = await api('/api/notes');
         $('notes').replaceChildren(...notes.map((note) => {
@@ -100,22 +121,24 @@
           item.append(title, content, row);
           return item;
         }));
-      } catch (error) { say('메모를 불러오지 못했습니다: ' + error.message); }
+      } catch (error) {
+        if (!session) { say('로그인이 만료되었습니다. 다시 로그인해 주세요.'); await render(); return; }
+        say('메모를 불러오지 못했습니다: ' + error.message);
+      }
     }
 
     $('auth').addEventListener('submit', async (event) => {
       event.preventDefault();
-      const mode = event.submitter?.dataset.mode;
-      const credentials = { email: $('email').value, password: $('password').value };
+      const mode = event.submitter?.dataset.mode === 'signup' ? 'signup' : 'login';
       say('');
-      const { data, error } = mode === 'signup'
-        ? await supabase.auth.signUp(credentials)
-        : await supabase.auth.signInWithPassword(credentials);
-      if (error) { say((mode === 'signup' ? '가입' : '로그인') + ' 실패: ' + error.message); return; }
-      if (!data.session) { say('가입 확인 메일을 확인한 뒤 로그인해 주세요.'); return; }
+      const result = await post('/api/auth/' + mode, { email: $('email').value, password: $('password').value });
+      if (result.status === 202) { say('가입 확인 메일을 확인한 뒤 로그인해 주세요.'); return; }
+      if (!result.ok) { say((mode === 'signup' ? '가입' : '로그인') + ' 실패: ' + ((result.data && result.data.error) || result.status)); return; }
       $('password').value = '';
+      save(result.data);
+      await render();
     });
-    $('logout').addEventListener('click', async () => { await supabase.auth.signOut(); say('로그아웃했습니다.'); });
+    $('logout').addEventListener('click', async () => { save(null); say('로그아웃했습니다.'); await render(); });
     $('add').addEventListener('submit', async (event) => {
       event.preventDefault();
       try {
@@ -124,9 +147,6 @@
         await render();
       } catch (error) { say('추가 실패: ' + error.message); }
     });
-    supabase.auth.onAuthStateChange((_event, next) => { session = next; render(); });
-    const first = await supabase.auth.getSession();
-    session = first.data.session;
     await render();
   </script>
 </body>
