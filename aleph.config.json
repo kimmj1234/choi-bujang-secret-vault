@@ -1,21 +1,11 @@
 {
-  "step": 3,
+  "step": 4,
   "repoUrl": "https://github.com/kimmj1234/choi-bujang-secret-vault",
   "publicAppUrl": "https://choi-bujang-secret-vault-lqzq.vercel.app/",
   "sampleMarker": "SAMPLE_NOTE_1",
   "judgeIssuer": "https://aleph-judge-production.up.railway.app/defense/judge",
-  "identityProvider": {
-    "issuer": "https://ehommiqldffpuhjmoinr.supabase.co/auth/v1",
-    "audience": "authenticated",
-    "jwksUrl": "https://ehommiqldffpuhjmoinr.supabase.co/auth/v1/.well-known/jwks.json"
-  },
-  "allowedRoutes": [
-    "GET /api/notes",
-    "POST /api/notes",
-    "GET /api/notes/:id",
-    "PUT /api/notes/:id",
-    "DELETE /api/notes/:id"
-  ],
+  "identityProvider": null,
+  "allowedRoutes": [],
   "originalApiUrl": null,
   "restoreRoute": null
 }
