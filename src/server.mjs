@@ -29,7 +29,8 @@ export function send(response, status, body) {
 export async function authenticate(request, response) {
   try {
     setup();
-  } catch {
+  } catch (error) {
+    console.error('server_setup_failed', error && error.message);
     send(response, 500, { error: 'server_not_configured' });
     return null;
   }
