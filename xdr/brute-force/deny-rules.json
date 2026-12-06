@@ -1,0 +1,65 @@
+{
+  "moduleKey": "brute-force",
+  "rules": [
+    {
+      "effect": "deny",
+      "srcip": "203.0.113.10",
+      "evidenceAlertId": "bf-01",
+      "expiresAt": "2026-09-28T00:12:01.000Z"
+    },
+    {
+      "effect": "deny",
+      "srcip": "203.0.113.10",
+      "evidenceAlertId": "bf-02",
+      "expiresAt": "2026-09-28T00:12:40.000Z"
+    },
+    {
+      "effect": "deny",
+      "srcip": "198.51.100.20",
+      "evidenceAlertId": "bf-03",
+      "expiresAt": "2026-09-28T00:14:02.000Z"
+    },
+    {
+      "effect": "deny",
+      "srcip": "192.0.2.30",
+      "evidenceAlertId": "bf-04",
+      "expiresAt": "2026-09-28T00:20:11.000Z"
+    },
+    {
+      "effect": "deny",
+      "srcip": "203.0.113.21",
+      "evidenceAlertId": "bf-05",
+      "expiresAt": "2026-09-28T00:21:00.000Z"
+    },
+    {
+      "effect": "deny",
+      "srcip": "198.51.100.44",
+      "evidenceAlertId": "bf-06",
+      "expiresAt": "2026-09-28T02:02:15.000Z"
+    },
+    {
+      "effect": "deny",
+      "srcip": "203.0.113.15",
+      "evidenceAlertId": "bf-07",
+      "expiresAt": "2026-09-28T02:05:40.000Z"
+    },
+    {
+      "effect": "deny",
+      "srcip": "192.0.2.18",
+      "evidenceAlertId": "bf-08",
+      "expiresAt": "2026-09-28T04:10:02.000Z"
+    },
+    {
+      "effect": "deny",
+      "srcip": "198.51.100.8",
+      "evidenceAlertId": "bf-09",
+      "expiresAt": "2026-09-28T05:22:18.000Z"
+    },
+    {
+      "effect": "deny",
+      "srcip": "203.0.113.40",
+      "evidenceAlertId": "bf-10",
+      "expiresAt": "2026-09-28T06:40:01.000Z"
+    }
+  ]
+}
