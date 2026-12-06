@@ -1,0 +1,167 @@
+{
+  "schema": "aleph.xdr.result.v1",
+  "moduleKey": "web-injection",
+  "decisions": [
+    {
+      "alertId": "wi-01",
+      "action": "block",
+      "confidence": 0.9219999999999999,
+      "reason": "명확한 공격: SQL 구문 주입 표기 반복"
+    },
+    {
+      "alertId": "wi-02",
+      "action": "block",
+      "confidence": 0.9189999999999999,
+      "reason": "명확한 공격: 스크립트 삽입 표기 반복"
+    },
+    {
+      "alertId": "wi-03",
+      "action": "block",
+      "confidence": 0.888,
+      "reason": "명확한 공격: 경로 이탈 표기 반복"
+    },
+    {
+      "alertId": "wi-04",
+      "action": "block",
+      "confidence": 0.9299999999999999,
+      "reason": "명확한 공격: SQL 구문 주입 표기 반복"
+    },
+    {
+      "alertId": "wi-05",
+      "action": "block",
+      "confidence": 0.865,
+      "reason": "명확한 공격: SQL 구문 주입 표기 반복"
+    },
+    {
+      "alertId": "wi-06",
+      "action": "block",
+      "confidence": 0.891,
+      "reason": "명확한 공격: 명령 구분자 표기 반복"
+    },
+    {
+      "alertId": "wi-07",
+      "action": "block",
+      "confidence": 0.9239999999999999,
+      "reason": "명확한 공격: 경로 이탈 표기 반복"
+    },
+    {
+      "alertId": "wi-08",
+      "action": "block",
+      "confidence": 0.86,
+      "reason": "명확한 공격: SQL 구문 주입 표기 반복"
+    },
+    {
+      "alertId": "wi-09",
+      "action": "alert",
+      "confidence": 0.5533333333333332,
+      "reason": "애매한 시도라 알림만 남깁니다: SQL 구문 주입 표기 반복"
+    },
+    {
+      "alertId": "wi-10",
+      "action": "alert",
+      "confidence": 0.5199999999999999,
+      "reason": "애매한 시도라 알림만 남깁니다: SQL 구문 주입 표기 반복"
+    },
+    {
+      "alertId": "wi-11",
+      "action": "alert",
+      "confidence": 0.5866666666666667,
+      "reason": "애매한 시도라 알림만 남깁니다: 스크립트 삽입 표기 반복"
+    },
+    {
+      "alertId": "wi-12",
+      "action": "alert",
+      "confidence": 0.5533333333333332,
+      "reason": "애매한 시도라 알림만 남깁니다: 경로 이탈 표기 반복"
+    },
+    {
+      "alertId": "wi-13",
+      "action": "alert",
+      "confidence": 0.5199999999999999,
+      "reason": "애매한 시도라 알림만 남깁니다: SQL 구문 주입 표기 반복"
+    },
+    {
+      "alertId": "wi-14",
+      "action": "alert",
+      "confidence": 0.5866666666666667,
+      "reason": "애매한 시도라 알림만 남깁니다: SQL 구문 주입 표기 반복"
+    },
+    {
+      "alertId": "wi-15",
+      "action": "alert",
+      "confidence": 0.5533333333333332,
+      "reason": "애매한 시도라 알림만 남깁니다: SQL 구문 주입 표기 반복"
+    },
+    {
+      "alertId": "wi-16",
+      "action": "alert",
+      "confidence": 0.6199999999999999,
+      "reason": "애매한 시도라 알림만 남깁니다: SQL 구문 주입 표기 반복"
+    },
+    {
+      "alertId": "wi-17",
+      "action": "alert",
+      "confidence": 0.5533333333333332,
+      "reason": "애매한 시도라 알림만 남깁니다: SQL 구문 주입 표기 반복"
+    },
+    {
+      "alertId": "wi-18",
+      "action": "record",
+      "confidence": 0.16,
+      "reason": "공격 패턴과 맞지 않는 평소 활동이라 기록만 합니다"
+    },
+    {
+      "alertId": "wi-19",
+      "action": "record",
+      "confidence": 0.16,
+      "reason": "공격 패턴과 맞지 않는 평소 활동이라 기록만 합니다"
+    },
+    {
+      "alertId": "wi-20",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "공격 패턴과 맞지 않는 평소 활동이라 기록만 합니다"
+    },
+    {
+      "alertId": "wi-21",
+      "action": "record",
+      "confidence": 0.16,
+      "reason": "공격 패턴과 맞지 않는 평소 활동이라 기록만 합니다"
+    },
+    {
+      "alertId": "wi-22",
+      "action": "record",
+      "confidence": 0.16,
+      "reason": "공격 패턴과 맞지 않는 평소 활동이라 기록만 합니다"
+    },
+    {
+      "alertId": "wi-23",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "공격 패턴과 맞지 않는 평소 활동이라 기록만 합니다"
+    },
+    {
+      "alertId": "wi-24",
+      "action": "record",
+      "confidence": 0.16,
+      "reason": "공격 패턴과 맞지 않는 평소 활동이라 기록만 합니다"
+    },
+    {
+      "alertId": "wi-25",
+      "action": "record",
+      "confidence": 0.16,
+      "reason": "공격 패턴과 맞지 않는 평소 활동이라 기록만 합니다"
+    },
+    {
+      "alertId": "wi-26",
+      "action": "record",
+      "confidence": 0.14,
+      "reason": "공격 패턴과 맞지 않는 평소 활동이라 기록만 합니다"
+    }
+  ],
+  "counts": {
+    "block": 8,
+    "alert": 9,
+    "record": 9
+  }
+}
